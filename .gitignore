@@ -1,0 +1,9 @@
+# Local design references, screenshots, audio masters and editor exports
+/design/
+/audio-source/
+/*.png
+/Levels/**
+!/Levels/Reactor/
+!/Levels/Reactor/reactor-level (1).json
+/node_modules/
+.env*
