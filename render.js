@@ -291,7 +291,7 @@ export function draw(g,best,trail,effects){
     c.restore()
   }else if(g.state==='ready'){
     box(W/2-128,H-107,256,34,'#0a0b0df5',4)
-    label(g.lives===T.lives?(g.flippers.size?'PULL BACK / TAP BOLTS TO FLIP':'PULL BACK ANYWHERE TO SHOOT'):g.lives+' '+(g.lives===1?'LIFE':'LIVES')+' LEFT  /  PULL TO LAUNCH',W/2,H-85,'bold 13px monospace',white,'center')
+    label(g.lives===T.lives?(g.flippers.size?'PULL BACK / TAP FLIPPERS':'PULL BACK ANYWHERE TO SHOOT'):g.lives+' '+(g.lives===1?'LIFE':'LIVES')+' LEFT  /  PULL TO LAUNCH',W/2,H-85,'bold 13px monospace',white,'center')
   }
   const ceramic=c.createRadialGradient(x-4,y-5,1,x,y,11)
   ceramic.addColorStop(0,'white');ceramic.addColorStop(.48,'#f8f7f4');ceramic.addColorStop(1,'#857f79')

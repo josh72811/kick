@@ -4,7 +4,7 @@ export const T = {
   radius:10, target:22, clearance:10, separation:72, ballClearance:58,
   gravity:355, rebound:.78, bounciness:1, maxSpeed:1000, maxShot:670, minShot:300, pull:125, weight:2, dead:7,
   step:1/180, recharge:2.5, startY:598, points:1, lives:3,
-  pivotReach:48, guideMin:24, guideMax:104, trail:.32
+  pivotReach:48, tipReach:32, guideMin:24, guideMax:104, trail:.32
 }
 export const rails=[]
 export const materials={
@@ -41,13 +41,19 @@ export const tipRadius=r=>r*.52
 export function wedge(){
   return {end:rails.at(-2)[2],outer:T.height-107,inner:T.height-18}
 }
-// Keep the hit zone fixed on the hinge even while the paddle rotates.
+// Fit the thumb zone to the resting paddle, independent of the current stroke.
 export function activate(g,p,pointer=null){
   if(g.paused||g.state==='over')return false
-  let closest=T.pivotReach,hit=null
-  for(const [r,f] of g.flippers){
-    const distance=Math.hypot(p.x-r[0],p.y-r[1])
-    if(distance<=closest){closest=distance;hit=f}
+  const {end,outer,inner}=wedge()
+  const edge=Math.min(p.x,T.width-p.x)
+  if(edge<=end&&p.y>=outer+(inner-outer)*Math.max(0,edge)/end)return false
+  let closest=Infinity,hit=null
+  for(const [[x,y,X,Y],f] of g.flippers){
+    const dx=X-x,dy=Y-y
+    const t=Math.max(0,Math.min(1,((p.x-x)*dx+(p.y-y)*dy)/(dx*dx+dy*dy||1)))
+    const reach=T.pivotReach+(T.tipReach-T.pivotReach)*t
+    const distance=Math.hypot(p.x-x-t*dx,p.y-y-t*dy)
+    if(distance<=reach&&distance<closest){closest=distance;hit=f}
   }
   if(!hit)return false
   if(hit.pointer===null){
